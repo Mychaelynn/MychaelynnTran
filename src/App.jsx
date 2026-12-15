@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
+import Space3DBackground from "./components/Space3DBackground";
 
-// ✏️ Edit your info here — the page is built from this data.
 const me = {
   name: "Mychaelynn Tran",
   initials: "MT",
   role: "Computer Engineering @ UWaterloo · Hardware & Software",
   tagline: "I build embedded hardware, custom PCBs, and web apps with care and curiosity.",
   email: "you@example.com",
-  resumeUrl: "/resume.pdf", // put your PDF in the /public folder
+  resumeUrl: "/resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/Mychaelynn" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/your-handle" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mychaelynn-tran/" },
+        { label: "Substack", href: "https://www.substack.com/@mychaelynn" },
   ],
   about: [
     "Hi! I’m Mychaelynn, a Computer Engineering student at the University of Waterloo based in Ontario.",
@@ -33,6 +34,7 @@ const experience = [
     role: "Technical Systems Analyst Co-op",
     org: "RBC · Global Directory Services",
     when: "Winter 2026",
+    fadeImage: "/images/RBC-Logo.png",
     points: [
       "Automated identity and access management workflows using Python and PowerShell.",
       "Supported directory services across a large enterprise environment.",
@@ -48,26 +50,13 @@ const projects = [
     href: "#",
   },
   {
-    title: "Craft Inventory Manager",
-    text: "Shopify inventory app paired with an ESP32 and HX711 load cell weight bridge.",
-    tags: ["React Router", "GraphQL", "ESP32"],
+    title: "Hospital Induced Delerium Memory Game",
+    text: "Created a portotype memory game to help patients with hospital induced delerium using Arduino.",
+    tags: ["Hardware + Mechnaical Prototyping", "Teamwork", "Arduino"],
     href: "#",
-  },
-  {
-    title: "STM32 Motor Control Prototype",
-    text: "Embedded motor control using SPI ADC interfacing and PWM timer registers.",
-    tags: ["STM32", "SPI", "PWM"],
-    href: "#",
-  },
-  {
-    title: "RFID Access Control System",
-    text: "Arduino access control prototype using an MFRC522 reader and UID verification.",
-    tags: ["Arduino", "RFID", "C++"],
-    href: "#",
-  },
+  }
 ];
 
-// Put your hobby photos inside public/images/ (for example: public/images/hardware.jpg)
 const hobbies = [
   {
     emoji: "🔧",
@@ -132,7 +121,7 @@ function useActiveSection(ids) {
 
 function Nav({ active }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-white/10 bg-[#090d16]/80 pt-[env(safe-area-inset-top)] backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-white/10 bg-[#050d24]/85 pt-[env(safe-area-inset-top)] backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3">
         <a
           href="#top"
@@ -169,16 +158,79 @@ function Hero() {
     <section id="top" className="relative overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-fuchsia-500/15 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-blue-500/15 blur-3xl"
       />
       <div className="relative mx-auto max-w-5xl px-5 py-20 sm:py-28">
-        <p className="mb-4 inline-block rounded-full border border-white/15 bg-slate-950/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
+        <p className="mb-4 inline-block rounded-full border border-white/15 bg-[#050d24]/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
           👋 {me.role}
         </p>
         <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight text-slate-50 sm:text-7xl">
           Hi, I’m{" "}
-          <span className="hero-name whitespace-nowrap text-sky-400" tabIndex={0}>
-            {me.name}
+          <span className="hero-name-wrap">
+            {/* Back half of the orbit (passes behind your last name) */}
+            <svg
+              className="name-orbit-svg orbit-back"
+              viewBox="0 0 600 160"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="orbitTailBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+                  <stop offset="65%" stopColor="#7dd3fc" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                </linearGradient>
+              </defs>
+              <path
+                className="orbit-trail"
+                d="M 22 72 C 130 4, 490 4, 582 78 C 495 148, 125 148, 22 72"
+                stroke="url(#orbitTailBack)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                pathLength="100"
+              />
+            </svg>
+
+            <span className="hero-name relative z-10 whitespace-nowrap text-sky-400" tabIndex={0}>
+              {me.name}
+            </span>
+
+            {/* Front half of the orbit (wraps from behind Tran across the front back to M) */}
+            <svg
+              className="name-orbit-svg orbit-front"
+              viewBox="0 0 600 160"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="orbitTailFront" x1="100%" y1="0%" x2="0%" y2="0%">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+                  <stop offset="65%" stopColor="#bae6fd" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                </linearGradient>
+                <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                className="orbit-trail"
+                d="M 22 72 C 130 4, 490 4, 582 78 C 495 148, 125 148, 22 72"
+                stroke="url(#orbitTailFront)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                pathLength="100"
+              />
+              <circle
+                className="orbit-star-head"
+                r="5.5"
+                fill="#ffffff"
+                filter="url(#starGlow)"
+              />
+            </svg>
           </span>
           .
         </h1>
@@ -192,7 +244,7 @@ function Hero() {
           </a>
           <a
             href={`mailto:${me.email}`}
-            className="rounded-full border border-white/15 bg-slate-950/75 px-6 py-3 font-semibold text-slate-100 backdrop-blur-sm transition hover:border-sky-400"
+            className="rounded-full border border-white/15 bg-[#050d24]/75 px-6 py-3 font-semibold text-slate-100 backdrop-blur-sm transition hover:border-sky-400"
           >
             Say hi
           </a>
@@ -254,15 +306,16 @@ const Section = ({ id, n, title, children }) => (
 );
 
 const card =
-  "rounded-2xl border border-white/15 bg-slate-950/70 p-6 backdrop-blur-md";
+  "rounded-2xl border border-white/15 bg-[#06102b]/75 p-6 backdrop-blur-md";
 
 export default function App() {
   const active = useActiveSection(sections.map((s) => s.id));
   return (
-    <div className="relative min-h-screen font-sans text-slate-100">
+    <div className="relative min-h-screen bg-[#050d24] font-sans text-slate-100">
       <div aria-hidden className="space-backdrop" />
+      <Space3DBackground />
       <Nav active={active} />
-      <main>
+      <main className="relative z-10">
         <Hero />
 
         <Section id="about" n={1} title="About me">
@@ -285,13 +338,11 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <div
-              className="grid size-40 place-items-center rounded-3xl border border-white/15 bg-slate-950/75 text-7xl backdrop-blur-md md:size-48"
-              role="img"
-              aria-label="Photo placeholder"
-            >
-              🙂
-            </div>
+            <img
+              src="/images/me.jpg"
+              alt="Mychaelynn Tran"
+              className="size-40 rounded-3xl border border-white/15 object-cover backdrop-blur-md md:size-48"
+            />
           </div>
         </Section>
 
@@ -301,9 +352,13 @@ export default function App() {
               <li key={e.role + e.org} className="relative">
                 <span
                   aria-hidden
-                  className="absolute -left-[33px] top-2 size-4 rounded-full border-4 border-[#090c1a] bg-sky-400"
+                  className="absolute -left-[33px] top-2 size-4 rounded-full border-4 border-[#050d24] bg-sky-400"
                 />
-                <div className={`${card} ${e.driveImage ? "experience-card" : ""}`}>
+                <div
+                  className={`${card} ${
+                    e.driveImage || e.fadeImage ? "experience-card" : ""
+                  }`}
+                >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="text-xl font-bold text-slate-50">
                       {e.role}{" "}
@@ -311,16 +366,25 @@ export default function App() {
                     </h3>
                     <span className="text-sm font-semibold text-sky-400">{e.when}</span>
                   </div>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 pr-0 text-slate-200 sm:pr-32">
+                  <ul className="mt-3 list-disc space-y-1 pl-5 pr-0 text-slate-200 sm:pr-44">
                     {e.points.map((p) => (
                       <li key={p}>{p}</li>
                     ))}
                   </ul>
                   {e.driveImage && (
+                    <div className="ford-drive-wrap" aria-hidden="true">
+                      <span className="exhaust-puff puff-1" />
+                      <span className="exhaust-puff puff-2" />
+                      <span className="exhaust-puff puff-3" />
+                      <img src={e.driveImage} alt="" className="ford-drive-truck" />
+                    </div>
+                  )}
+                  {e.fadeImage && (
                     <img
-                      src={e.driveImage}
-                      alt={`${e.org} truck`}
-                      className="ford-drive-truck"
+                      src={e.fadeImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="rbc-fade-logo"
                     />
                   )}
                 </div>
@@ -402,7 +466,7 @@ export default function App() {
         </Section>
       </main>
 
-      <footer className="border-t border-white/15 bg-slate-950/60 py-8 text-center text-sm text-slate-300 backdrop-blur-sm">
+      <footer className="relative z-10 border-t border-white/15 bg-[#050d24]/80 py-8 text-center text-sm text-slate-300 backdrop-blur-sm">
         © {new Date().getFullYear()} {me.name} ·{" "}
         <a className="underline underline-offset-4" href={`mailto:${me.email}`}>
           {me.email}
