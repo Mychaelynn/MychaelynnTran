@@ -569,11 +569,11 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-                <img
-                  src={${import.meta.env.BASE_URL}images/me.jpg}
-                  alt="Mychaelynn Tran"
-                  className="size-40 rounded-3xl border border-white/15 object-cover backdrop-blur-md md:size-48"
-                />
+               <img
+                src={`${import.meta.env.BASE_URL}images/me.jpg`}
+                alt="Mychaelynn Tran"
+                className="size-40 rounded-3xl border border-white/15 object-cover backdrop-blur-md md:size-48"
+              />
               </div>
             </Section>
 
