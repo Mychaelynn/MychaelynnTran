@@ -1,3 +1,6 @@
+const BASE = import.meta.env.BASE_URL;
+const asset = (p) => `${BASE}${p.replace(/^\/+/, "")}`;
+
 export const me = {
   name: "Mychaelynn Tran",
   initials: "MT",
@@ -5,18 +8,16 @@ export const me = {
   tagline:
     "I build EVERYTHING! From custom PCBs to Software Education Lab Tests to Crochet Christmas Chickens, I LOVE to MAKE!",
   email: "you@example.com",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: asset("resume.pdf"),
   links: [
-    { label: "Resume", href: "/resume.pdf" },
+    { label: "Resume", href: asset("resume.pdf") },
     { label: "GitHub", href: "https://github.com/Mychaelynn" },
     { label: "LinkedIn", href: "https://linkedin.com/in/your-handle" },
     { label: "Substack", href: "https://substack.com/@mychaelynn" },
   ],
   about: [
     "Hi! I’m Mychaelynn, a Computer Engineering student at the University of Waterloo based in Ontario.",
-    "Outside of hardware and software projects, I love music, crafts, and hands-on builds. Always down for cool projects, hardware chats, and new ideas!",
-    
-    "I love to meet new people and find great value in culture and connection! I have been a social ambassador at my past 2 coo-ops. ",
+    "Outside of hardware and software projects, I love music, crafts, and hands-on builds. Always down for cool projects, hardware chats, and new ideas.",
   ],
 };
 
@@ -25,7 +26,7 @@ export const experience = [
     role: "Software Developer Co-op",
     org: "Ford Motor Company",
     when: "Fall 2026",
-    scrollImage: "/images/ford-truck.jpg",
+    scrollImage: asset("images/ford-truck.jpg"),
     scrollMotion: "drive",
     points: [
       "Worked on in-vehicle projection software and hardware-in-the-loop testing.",
@@ -36,7 +37,7 @@ export const experience = [
     role: "Technical Systems Analyst Co-op",
     org: "RBC · Global Directory Services",
     when: "Winter 2026",
-    scrollImage: "/images/RBC-Logo.png",
+    scrollImage: asset("images/RBC-Logo.png"),
     scrollMotion: "glide",
     points: [
       "Automated identity and access management workflows using Python and PowerShell.",
@@ -47,7 +48,7 @@ export const experience = [
     role: "Undergraduate Research Assistant (NSERC)",
     org: "York University · OOP Experiential Labs",
     when: "Summer 2025",
-    scrollImage: "/images/York.jpg",
+    scrollImage: asset("images/York.jpg"),
     scrollMotion: "glide",
     points: [
       "Redesigned experiential Java and OOP lab curricula and programming assessments for 300+ students.",
@@ -58,7 +59,7 @@ export const experience = [
     role: "Teaching Assistant · EECS 2030 (Advanced OOP)",
     org: "York University",
     when: "May 2025 – Dec. 2025",
-    scrollImage: "/images/York.jpg",
+    scrollImage: asset("images/York.jpg"),
     scrollMotion: "glide",
     points: [
       "Facilitated learning for 150+ students by delivering lectures, hosting office hours, and giving feedback on assessments.",
@@ -78,7 +79,7 @@ export const experience = [
     role: "Mentee",
     org: "AWS She Builds Mentorship Program",
     when: "Fall 2026",
-    scrollImage: "/images/AWS.png",
+    scrollImage: asset("images/AWS.png"),
     scrollMotion: "glide",
     points: [
       "Accepted into an AWS initiative supporting women in tech through 1-on-1 mentorship and industry networking.",
@@ -88,7 +89,7 @@ export const experience = [
     role: "Lead Summer Camp Counsellor",
     org: "Rouge Camps",
     when: "Summer 2023 – 2024",
-    scrollImage: "/images/rougeCamps.png",
+    scrollImage: asset("images/rougeCamps.png"),
     scrollMotion: "glide",
     points: [
       "Supervised 100+ campers aged 7 to 13 alongside a co-counselor across summer camp programming.",
@@ -101,7 +102,7 @@ export const projects = [
   {
     slug: "anti-theft-motion-alarm",
     title: "Portable Anti-Theft Motion Alarm",
-    slidesUrl: "/decks/198Final.pptx",
+    slidesUrl: asset("decks/198Final.pptx"),
     slidesLabel: "Download Full PowerPoint Here",
     shortText:
       "Pocket-sized USB-C rechargeable motion alarm built from scratch on a 2-layer KiCad PCB with ESP32-WROOM-32 and LIS3DH.",
@@ -115,16 +116,16 @@ export const projects = [
     demoUrl: "",
     gallery: [
       {
-        src: "/images/projects/PCBSecurity/PCBLayoutV2.1.png",
+        src: asset("images/projects/PCBSecurity/PCBLayoutV2.1.png"),
         caption:
           "Custom 2-layer KiCad PCB layout with ESP32-WROOM-32, TP4056 charging, and AP2112K-3.3 LDO.",
       },
       {
-        src: "/images/projects/PCBSecurity/SchematicLayoutV2.1.png",
+        src: asset("images/projects/PCBSecurity/SchematicLayoutV2.1.png"),
         caption: "Schematic layout for the custom 2-layer KiCad PCB.",
       },
       {
-        src: "/images/projects/PCBSecurity/3DViewPCB.png",
+        src: asset("images/projects/PCBSecurity/3DViewPCB.png"),
         caption: "3D view of the custom 2-layer KiCad PCB.",
       },
     ],
@@ -172,7 +173,7 @@ export const projects = [
   {
     slug: "hospital-delirium-memory-game",
     title: "Arduino Memory Game for Hospital Patients (ECE 198)",
-    slidesUrl: "/images/projects/198/198Final.pptx",
+    slidesUrl: asset("images/projects/198/198Final.pptx"),
     slidesLabel: "Download Full PowerPoint Here",
     shortText:
       "Simon-Says style Arduino memory game with a motor-driven pulley flag and Web Serial clinician dashboard to help stimulate and monitor cognitive decline.",
@@ -184,28 +185,28 @@ export const projects = [
     demoUrl: "",
     gallery: [
       {
-        src: "/images/projects/198/198GoodDemo.mp4",
+        src: asset("images/projects/198/198GoodDemo.mp4"),
         caption: "End-to-end demo showing the Arduino hardware prototype paired with the web dashboard",
       },
       {
-        src: "/images/projects/198/prototypeImage.png",
+        src: asset("images/projects/198/prototypeImage.png"),
         caption: "Breadboard wiring, Arduino UNO R4 Minima setup, RGB LEDs, and 3-button input matrix",
       },
       {
-        src: "/images/projects/198/pulleyDiagram.png",
+        src: asset("images/projects/198/pulleyDiagram.png"),
         caption: "Side and front pulley sketches using cardboard, bottle caps, string, hot glue, and a DC motor",
       },
       {
-        src: "/images/projects/198/prototype1.mp4",
+        src: asset("images/projects/198/prototype1.mp4"),
         caption: "Early hardware and pulley flag bring-up testing",
       },
       {
-        src: "/images/projects/198/prototypeFinal.png",
+        src: asset("images/projects/198/prototypeFinal.png"),
         caption: "Revised pulley rig with stronger backing, grooved caps, and cleaner wiring",
       },
       {
         type: "pdf",
-        src: "/images/projects/198/198Final.pdf",
+        src: asset("images/projects/198/198Final.pdf"),
         caption: "Full powerpoint",
       },
     ],
@@ -279,13 +280,13 @@ export const projects = [
           "Improving the existing EECS 2030: Advanced OOP labs to make them more experiential—helping students genuinely learn object-oriented concepts, better prepare for lab tests, and build stronger overall OOP and software problem-solving skills.",
         gallery: [
           {
-            poster: "/images/projects/LAB3/posterLab3.png",
-            src: "/images/projects/LAB3/demoGood!.mp4",
+            poster: asset("images/projects/LAB3/posterLab3.png"),
+            src: asset("images/projects/LAB3/demoGood!.mp4"),
             caption: "Demo of the Elaria Treasure Hunt Lab with JUnit starter tests",
           },
           {
             type: "pdf",
-            src: "/images/projects/LAB3/Lab3Manual.pdf",
+            src: asset("images/projects/LAB3/Lab3Manual.pdf"),
             caption: "Lab 3 Manual: Elaria (scroll inside frame to read)",
           },
         ],
@@ -324,7 +325,7 @@ export const projects = [
           },
         ],
       },
-     {
+      {
         id: "practice-test",
         label: "Practice Test 3 Solution",
         subtitle: "With walkthrough video and GitHub linked, but simpler OOP lab",
@@ -344,7 +345,7 @@ export const projects = [
               "Live review session walkthrough covering OOP inheritance, polymorphism, refactoring, and JUnit testing",
           },
           {
-            src: "/images/projects/LAB3/LT3Video_small.mp4",
+            src: asset("images/projects/LAB3/LT3Video_small.mp4"),
             caption: "Demo of Lab Test 3 with JUnit starter tests and worked solution Overview",
           },
         ],
@@ -392,25 +393,25 @@ export const projects = [
         gallery: [
           {
             type: "pdf",
-            src: "/images/projects/LAB3/ICER_Articles.pdf",
+            src: asset("images/projects/LAB3/ICER_Articles.pdf"),
             caption:
               "Rankings of all the papers I conducted literature reviews on for this research project.",
           },
           {
             type: "pdf",
-            src: "/images/projects/LAB3/Developing_Novice_Programmers__Self_Regulation_Skills_with_Code_Replays.pdf",
+            src: asset("images/projects/LAB3/Developing_Novice_Programmers__Self_Regulation_Skills_with_Code_Replays.pdf"),
             caption:
               "Article review: 'Developing Novice Programmers’ Self-Regulation Skills with Code Replays'.",
           },
           {
             type: "pdf",
-            src: "/images/projects/LAB3/icer-2023-SearchForMeaning.pdf",
+            src: asset("images/projects/LAB3/icer-2023-SearchForMeaning.pdf"),
             caption:
               "Article review: 'The Search for Meaning: Inferential Strategic Reading Comprehension in Programming'.",
           },
           {
             type: "pdf",
-            src: "/images/projects/LAB3/icer-2023-banToUnderstand.pdf",
+            src: asset("images/projects/LAB3/icer-2023-banToUnderstand.pdf"),
             caption:
               "Article review: 'From ”Ban It Till We Understand It” to ”Resistance is Futile”: How University Programming Instructors Plan to Adapt as More Students Use AI Code Generation and Explanation Tools such as ChatGPT and GitHub Copilot.'",
           },
@@ -471,8 +472,8 @@ export const projects = [
     demoUrl: "",
     gallery: [
       {
-        src: "/images/projects/FPGA/fpga_small.mp4",
-        poster: "/images/projects/FPGA/fpgaImg.jpg",
+        src: asset("images/projects/FPGA/fpga_small.mp4"),
+        poster: asset("images/projects/FPGA/fpgaImg.jpg"),
         caption: "Altera MAX10 LogicalStep FPGA setup and Quartus simulation waveform for ECE 124 Lab 3",
       },
     ],
@@ -528,30 +529,30 @@ export const hobbies = [
     shortText: "Sewing plushies, fixing clothes, and making small projects with fabric and thread!",
     description:
       "I recently started to learn how to sew. I wanted to learn in the hopes it would take less time than crocheting, but I deeply underestimated it haha. I have been making some plushies, but also fixing some clohtes, and making small projects!",
-    image: "/images/hobbies/sewing/goose.jpg",
+    image: asset("images/hobbies/sewing/goose.jpg"),
     photoCaption: "Fabric & machine setup at the sewing table",
     photos: [
       {
-        src: "/images/hobbies/sewing/goose.jpg",
+        src: asset("images/hobbies/sewing/goose.jpg"),
         caption: "PINK LOVELY GOOSE! First and only plush I have made so far. ",
       },
       {
-        src: "/images/hobbies/sewing/shirt.jpg",
+        src: asset("images/hobbies/sewing/shirt.jpg"),
         caption:
           "Fish shirt! I saw a lot on pintrest and watned to give it a go! I dind't have much fabric hence why it is watermelon and dollaram pillow case fabric haha. Machine and hand sewing!",
       },
       {
-        src: "/images/hobbies/sewing/watCard.jpeg",
+        src: asset("images/hobbies/sewing/watCard.jpeg"),
         caption:
           "Made this after I lost my watcard twice in one week after my cardHolder broke twice😭 ",
       },
       {
-        src: "/images/hobbies/sewing/cat.jpg",
+        src: asset("images/hobbies/sewing/cat.jpg"),
         caption:
           "little monster cat creature I made at the sewing club on campus out of felt!",
       },
       {
-        src: "/images/hobbies/sewing/20230822_140133.jpg",
+        src: asset("images/hobbies/sewing/20230822_140133.jpg"),
         caption: "Airpod Cases I made!",
       },
     ],
@@ -565,47 +566,47 @@ export const hobbies = [
     shortText: "Amigurumi plushies, cozy yarn textures, and little handmade gifts.",
     description:
       "I love to crochet amigurmi plushies for my family and friend (even though they take forever)!",
-    image: "/images/hobbies/crochet/christmasChicken.jpg",
+    image: asset("images/hobbies/crochet/christmasChicken.jpg"),
     photoCaption: "ChristmasChicken Tree!",
     photos: [
       {
-        src: "/images/hobbies/crochet/christmasChicken.jpg",
+        src: asset("images/hobbies/crochet/christmasChicken.jpg"),
         caption: "Christmas Chicken Tree!",
       },
       {
-        src: "/images/hobbies/crochet/christmasCat.jpg",
+        src: asset("images/hobbies/crochet/christmasCat.jpg"),
         caption: "Christmas Cat!",
       },
       {
-        src: "/images/hobbies/crochet/christmas.jpg",
+        src: asset("images/hobbies/crochet/christmas.jpg"),
         caption: "Christmas Turtle!",
       },
       {
-        src: "/images/hobbies/crochet/christmasGoose.jpg",
+        src: asset("images/hobbies/crochet/christmasGoose.jpg"),
         caption: "Christmas Goose!",
       },
       {
-        src: "/images/hobbies/crochet/20230822_140133.jpg",
+        src: asset("images/hobbies/crochet/20230822_140133.jpg"),
         caption: "Birthday Turtle!",
       },
       {
-        src: "/images/hobbies/crochet/20230822_140133.jpg",
+        src: asset("images/hobbies/crochet/20230822_140133.jpg"),
         caption: "Flower Turtle!",
       },
       {
-        src: "/images/hobbies/crochet/axoltl.jpg",
+        src: asset("images/hobbies/crochet/axoltl.jpg"),
         caption: "Axolotl!",
       },
       {
-        src: "/images/hobbies/crochet/Monkey.jpg",
+        src: asset("images/hobbies/crochet/Monkey.jpg"),
         caption: "Monkey!",
       },
       {
-        src: "/images/hobbies/crochet/wizardFrog.jpg",
+        src: asset("images/hobbies/crochet/wizardFrog.jpg"),
         caption: "Wizard Frog!",
       },
       {
-        src: "/images/hobbies/crochet/flowers.jpg",
+        src: asset("images/hobbies/crochet/flowers.jpg"),
         caption: "Flower Friends!",
       },
     ],
@@ -618,39 +619,39 @@ export const hobbies = [
     tilt: "-1.5deg",
     shortText: "I LOVE KAYLA AND LUCKY!!",
     description: "Kayla is 11, and Lucky is 7! I love them!",
-    image: "/images/hobbies/dogs/1.jpg",
+    image: asset("images/hobbies/dogs/1.jpg"),
     photoCaption: "Walk time outdoors with Kayla!",
     photos: [
       {
-        src: "/images/hobbies/dogs/1.jpg",
+        src: asset("images/hobbies/dogs/1.jpg"),
         caption: "Walk time outdoors with Kayla",
       },
       {
-        src: "/images/hobbies/dogs/2.jpg",
+        src: asset("images/hobbies/dogs/2.jpg"),
         caption: "tug of war: rest vs walk haha",
       },
       {
-        src: "/images/hobbies/dogs/3.jpg",
+        src: asset("images/hobbies/dogs/3.jpg"),
         caption: "Pumpkin Patch with Kayla!",
       },
       {
-        src: "/images/hobbies/dogs/4.jpg",
+        src: asset("images/hobbies/dogs/4.jpg"),
         caption: "Naughty Lucky..!",
       },
       {
-        src: "/images/hobbies/dogs/5.jpg",
+        src: asset("images/hobbies/dogs/5.jpg"),
         caption: "Kayla chilling on my bed like a chill dog ",
       },
       {
-        src: "/images/hobbies/dogs/6.jpg",
+        src: asset("images/hobbies/dogs/6.jpg"),
         caption: "Lucky loves to sit on every bench and not come down!",
       },
       {
-        src: "/images/hobbies/dogs/7.JPG",
+        src: asset("images/hobbies/dogs/7.JPG"),
         caption: "Puppy Kayla!",
       },
       {
-        src: "/images/hobbies/dogs/8.jpg",
+        src: asset("images/hobbies/dogs/8.jpg"),
         caption: "",
       },
     ],
@@ -664,92 +665,92 @@ export const hobbies = [
     shortText: "Live Love Laugh Monopoly Deal <3",
     description:
       "I love to play board games, especially Monopoly Deal which I preach to everyone! If you have a fun game to play, let me know, I love to learn new ones!",
-    image: "/images/hobbies/boardGame/1.jpg",
+    image: asset("images/hobbies/boardGame/1.jpg"),
     photoCaption: "Anywhere and everywhere Monopoly Deal is played!",
     photos: [
       {
-        src: "/images/hobbies/boardGame/1.jpg",
+        src: asset("images/hobbies/boardGame/1.jpg"),
         caption: "Anywhere and everywhere Monopoly Deal is played!",
       },
       {
-        src: "/images/hobbies/boardGame/2.jpg",
+        src: asset("images/hobbies/boardGame/2.jpg"),
         caption: "Outdoors on a nice summer day!",
       },
       {
-        src: "/images/hobbies/boardGame/2.2.jpg",
+        src: asset("images/hobbies/boardGame/2.2.jpg"),
         caption: "In McDonalds eating a Minecraft meal!",
       },
       {
-        src: "/images/hobbies/boardGame/3.jpg",
+        src: asset("images/hobbies/boardGame/3.jpg"),
         caption: "In the car at 11pm after McDonalds closes!",
       },
       {
-        src: "/images/hobbies/boardGame/4.jpg",
+        src: asset("images/hobbies/boardGame/4.jpg"),
         caption: "After a long day of exploring Montreal in our hotel room!",
       },
       {
-        src: "/images/hobbies/boardGame/5.jpg",
+        src: asset("images/hobbies/boardGame/5.jpg"),
         caption: "During sister Mychaela's breaks at her powerlifting competition!",
       },
       {
-        src: "/images/hobbies/boardGame/6.jpg",
+        src: asset("images/hobbies/boardGame/6.jpg"),
         caption: "At the mall with Judy during lunch!",
       },
       {
-        src: "/images/hobbies/boardGame/7.jpg",
+        src: asset("images/hobbies/boardGame/7.jpg"),
         caption: "At Ikea (with the Kpop demon hunter version)!",
       },
       {
-        src: "/images/hobbies/boardGame/8.jpg",
+        src: asset("images/hobbies/boardGame/8.jpg"),
         caption: "At Cocos during reading week!",
       },
       {
-        src: "/images/hobbies/boardGame/9.jpg",
+        src: asset("images/hobbies/boardGame/9.jpg"),
         caption: "At Cocos on my birthday with lovely friends!",
       },
       {
-        src: "/images/hobbies/boardGame/10.jpg",
+        src: asset("images/hobbies/boardGame/10.jpg"),
         caption: "In the hospital while sister Mychaela is waiting to see a doctor!",
       },
       {
-        src: "/images/hobbies/boardGame/12.jpg",
+        src: asset("images/hobbies/boardGame/12.jpg"),
         caption: "At Starbucks while we wait the rain out!",
       },
       {
-        src: "/images/hobbies/boardGame/13.jpg",
+        src: asset("images/hobbies/boardGame/13.jpg"),
         caption: "At Wendys after a fun day at Canada's Wonderland!",
       },
       {
-        src: "/images/hobbies/boardGame/14.jpg",
+        src: asset("images/hobbies/boardGame/14.jpg"),
         caption: "In Toronto during a semester catch-up with Anna (I lost... )",
       },
       {
-        src: "/images/hobbies/boardGame/15.jpg",
+        src: asset("images/hobbies/boardGame/15.jpg"),
         caption: "With Kayla on a Friday night!",
       },
       {
-        src: "/images/hobbies/boardGame/16.jpg",
+        src: asset("images/hobbies/boardGame/16.jpg"),
         caption: "AND YOU CAN HAVE ALL OF THIS FUN FOR THE AMAZING PRICE OF $4 AT DOLLARAMA",
       },
       {
-        src: "/images/hobbies/boardGame/18.jpg",
+        src: asset("images/hobbies/boardGame/18.jpg"),
         caption:
           "Other Games: Played my first game of Twilight Imperium this term (Fall26) -- we did not finsih haha",
       },
       {
-        src: "/images/hobbies/boardGame/17.jpg",
+        src: asset("images/hobbies/boardGame/17.jpg"),
         caption: "Other Games: Power Grid!",
       },
       {
-        src: "/images/hobbies/boardGame/pointSalad.jpg",
+        src: asset("images/hobbies/boardGame/pointSalad.jpg"),
         caption: "Other Games: Point Salad!",
       },
       {
-        src: "/images/hobbies/boardGame/seq.jpg",
+        src: asset("images/hobbies/boardGame/seq.jpg"),
         caption: "Other Games: Sequence!",
       },
       {
-        src: "/images/hobbies/boardGame/catan.jpg",
+        src: asset("images/hobbies/boardGame/catan.jpg"),
         caption: "Other Games: Catan!",
       },
     ],
