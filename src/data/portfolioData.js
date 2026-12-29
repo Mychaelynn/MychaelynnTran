@@ -6,9 +6,12 @@ export const me = {
   initials: "MT",
   role: "Computer Engineering @ UWaterloo · Hardware & Software",
   tagline:
-    "I build EVERYTHING! From custom PCBs to Software Education Lab Tests to Crochet Christmas Chickens, I LOVE to MAKE!",
-  email: "you@example.com",
+    "I build EVERYTHING! From custom PCBs, to Software Education Labs, to Crochet Christmas Chickens, I LOVE to MAKE!",
+  email: "mychaelynn@gmail.com",
   resumeUrl: asset("resume.pdf"),
+  softwareResumeUrl: asset("images/MychaelynnTranSoftware.pdf"),
+  hardwareResumeUrl: asset("images/MychaelynnTranHardware.pdf"),
+  inbetweenResumeUrl: asset("images/MychaelynnInBetween.pdf.pdf"),
   links: [
     { label: "Resume", href: asset("resume.pdf") },
     { label: "GitHub", href: "https://github.com/Mychaelynn" },
@@ -17,7 +20,8 @@ export const me = {
   ],
   about: [
     "Hi! I’m Mychaelynn, a Computer Engineering student at the University of Waterloo based in Ontario.",
-    "Outside of hardware and software projects, I love music, crafts, and hands-on builds. Always down for cool projects, hardware chats, and new ideas.",
+    "Outside of hardware and software projects, I love crafts, music, hands-on builds, and a good board game! Always down for cool projects, chats and new ideas!",
+    "I value culture and communication in the workplace. Having volunteered as a social ambassador in all my co-ops, I love to be a cause for positive open culture in the work-place!"
   ],
 };
 
@@ -31,6 +35,7 @@ export const experience = [
     points: [
       "Worked on in-vehicle projection software and hardware-in-the-loop testing.",
       "Refactored services and debugged infotainment projection workflows.",
+      "Volunteered as a Social Ambassador to create community for all the co-op studnets in the Waterloo location thorugh events. Try custom Connections I made for part of our Scavenger hunt event here!"
     ],
   },
   {
@@ -760,12 +765,31 @@ export const hobbies = [
 export const resume = {
   education: [
     {
-      what: "B.A.Sc. in Computer Engineering (Co-op)",
+      what: "BASc. in Computer Engineering (Co-op)",
       where: "University of Waterloo",
       when: "2025 – 2029",
     },
+    {
+      what: "BSc in Computer Science (Co-op)",
+      where: "York University",
+      when: "2023 – 2025",
+    },
   ],
-  skills: ["C / C++", "Python", "JavaScript", "React", "KiCad", "STM32 / ESP32", "Git"],
+  skills: [
+    "C / C++",
+    "Python",
+    "JavaScript",
+    "Java",
+    "KiCad",
+    "STM32 / ESP32",
+    "Git",
+    "OOP",
+    "JUnit Testing",
+    "Debugging",
+    "PCB Design",
+    "Funny!",
+    "Communication",
+  ],
 };
 
 export const sections = [

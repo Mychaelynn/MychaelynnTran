@@ -151,6 +151,88 @@ body,
   }
 }
 
+/* Repeatable scroll + hover orbit animation around section headers */
+.section-heading-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0.45rem 1.4rem 0.45rem 0.35rem;
+}
+
+.section-heading-title {
+  cursor: pointer;
+  transform-origin: center center;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.section-heading-wrap.is-orbiting .section-heading-title,
+.section-heading-wrap:hover .section-heading-title,
+.section-heading-wrap:focus-within .section-heading-title {
+  transform: scale(1.04);
+  color: #bae6fd;
+  text-shadow:
+    0 0 16px rgba(125, 211, 252, 0.95),
+    0 0 36px rgba(56, 189, 248, 0.72);
+}
+
+.section-orbit-svg {
+  position: absolute;
+  inset: -42% -10%;
+  width: 120%;
+  height: 184%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+}
+
+.section-orbit-svg.orbit-back {
+  z-index: 1;
+  clip-path: inset(0 0 50% 0);
+}
+
+.section-orbit-svg.orbit-front {
+  z-index: 20;
+  clip-path: inset(48% 0 0 0);
+}
+
+.section-orbit-trail {
+  stroke-dasharray: 28 100;
+  stroke-dashoffset: 28;
+}
+
+.section-orbit-star {
+  opacity: 0;
+  offset-path: path("M 22 72 C 130 4, 490 4, 582 78 C 495 148, 125 148, 22 72");
+  offset-distance: 0%;
+}
+
+.section-heading-wrap.is-orbiting .section-orbit-svg,
+.section-heading-wrap:hover .section-orbit-svg,
+.section-heading-wrap:focus-within .section-orbit-svg {
+  opacity: 1;
+}
+
+.section-heading-wrap.is-orbiting .section-orbit-trail,
+.section-heading-wrap:hover .section-orbit-trail,
+.section-heading-wrap:focus-within .section-orbit-trail {
+  animation: orbitDash 1.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.section-heading-wrap.is-orbiting .section-orbit-star,
+.section-heading-wrap:hover .section-orbit-star,
+.section-heading-wrap:focus-within .section-orbit-star {
+  animation: orbitHead 1.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-orbit-svg {
+    display: none;
+  }
+}
+
 /* Experience cards: shared hover border and glow */
 .experience-card {
   position: relative;
@@ -338,7 +420,7 @@ body,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%; /* keeps the goose's head & beak inside the frame */
+  object-position: center 20%;
   display: block;
 }
 

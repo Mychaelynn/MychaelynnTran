@@ -89,6 +89,75 @@ function useElementScrollProgress(ref, enabled = true) {
   return progress;
 }
 
+function useScrollOrbitPulse(ref) {
+  const [isOrbiting, setIsOrbiting] = useState(false);
+  const inViewRef = useRef(false);
+  const lastScrollYRef = useRef(typeof window !== "undefined" ? window.scrollY : 0);
+  const cooldownRef = useRef(0);
+  const timerRef = useRef(null);
+
+  const triggerPulse = () => {
+    const now = performance.now();
+    if (now - cooldownRef.current < 450) return;
+    cooldownRef.current = now;
+
+    const el = ref.current;
+    if (!el) return;
+
+    // Force a clean CSS animation restart without unmounting the SVG
+    el.classList.remove("is-orbiting");
+    void el.offsetWidth;
+    el.classList.add("is-orbiting");
+    setIsOrbiting(true);
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      el.classList.remove("is-orbiting");
+      setIsOrbiting(false);
+    }, 1550);
+  };
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const nowInView = entry.isIntersecting;
+        if (nowInView && !inViewRef.current) {
+          triggerPulse();
+        }
+        inViewRef.current = nowInView;
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
+    );
+
+    obs.observe(el);
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = Math.abs(y - lastScrollYRef.current);
+      lastScrollYRef.current = y;
+
+      if (inViewRef.current && delta > 18) {
+        triggerPulse();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [ref]);
+
+  return isOrbiting;
+}
+
 function ExperienceCard({ e, cardClass }) {
   const hasScrollImage = Boolean(e.scrollImage);
   const isDrive = e.scrollMotion === "drive";
@@ -171,7 +240,7 @@ function ExperienceCard({ e, cardClass }) {
   );
 }
 
-function Hero({ onOpenProjects }) {
+function Hero({ onOpenProjects, onScrollToResume }) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div
@@ -259,11 +328,18 @@ function Hero({ onOpenProjects }) {
           >
             See my work
           </button>
+          <button
+            type="button"
+            onClick={onScrollToResume}
+            className="cursor-pointer rounded-full border border-white/15 bg-[#050d24]/75 px-6 py-3 font-semibold text-slate-100 backdrop-blur-sm transition hover:border-sky-400"
+          >
+            Resume
+          </button>
           <a
             href={`mailto:${me.email}`}
             className="rounded-full border border-white/15 bg-[#050d24]/75 px-6 py-3 font-semibold text-slate-100 backdrop-blur-sm transition hover:border-sky-400"
           >
-            Say hi
+            Contact me
           </a>
         </div>
       </div>
@@ -332,7 +408,6 @@ function HobbiesCarousel({ items, onSelectHobby }) {
     };
     setIsDragging(true);
 
-    // Only capture pointer for touch/pen so mouse double-click fires reliably on the panel
     if (e.pointerType !== "mouse") {
       e.currentTarget.setPointerCapture?.(e.pointerId);
     }
@@ -452,15 +527,87 @@ function HobbiesCarousel({ items, onSelectHobby }) {
   );
 }
 
-const Section = ({ id, n, title, children }) => (
-  <section id={id} className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16">
-    <p className="text-sm font-bold text-sky-400">0{n}</p>
-    <h2 className="mb-8 mt-1 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
-      {title}
-    </h2>
-    {children}
-  </section>
-);
+const Section = ({ id, n, title, children }) => {
+  const headingRef = useRef(null);
+  const isOrbiting = useScrollOrbitPulse(headingRef);
+
+  return (
+    <section id={id} className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16">
+      <p className="text-sm font-bold text-sky-400">0{n}</p>
+      <div
+        ref={headingRef}
+        className={`section-heading-wrap mb-8 mt-1 ${isOrbiting ? "is-orbiting" : ""}`}
+      >
+        <svg
+          className="section-orbit-svg orbit-back"
+          viewBox="0 0 600 160"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={`secTailBack-${id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+              <stop offset="60%" stopColor="#7dd3fc" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            className="section-orbit-trail"
+            d="M 22 72 C 130 4, 490 4, 582 78 C 495 148, 125 148, 22 72"
+            stroke={`url(#secTailBack-${id})`}
+            strokeWidth="5"
+            strokeLinecap="round"
+            pathLength="100"
+          />
+        </svg>
+
+        <h2
+          className="section-heading-title relative z-10 inline-block text-3xl font-extrabold tracking-tight text-slate-50 sm:text-5xl"
+          tabIndex={0}
+        >
+          {title}
+        </h2>
+
+        <svg
+          className="section-orbit-svg orbit-front"
+          viewBox="0 0 600 160"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={`secTailFront-${id}`} x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+              <stop offset="60%" stopColor="#bae6fd" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+            </linearGradient>
+            <filter id={`secGlow-${id}`} x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path
+            className="section-orbit-trail"
+            d="M 22 72 C 130 4, 490 4, 582 78 C 495 148, 125 148, 22 72"
+            stroke={`url(#secTailFront-${id})`}
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            pathLength="100"
+          />
+          <circle
+            className="section-orbit-star"
+            r="7"
+            fill="#ffffff"
+            filter={`url(#secGlow-${id})`}
+          />
+        </svg>
+      </div>
+      {children}
+    </section>
+  );
+};
 
 const card =
   "rounded-2xl border border-white/15 bg-[#06102b]/75 p-6 backdrop-blur-md";
@@ -547,7 +694,10 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero onOpenProjects={() => navigateToRoute("/projects")} />
+            <Hero
+              onOpenProjects={() => navigateToRoute("/projects")}
+              onScrollToResume={() => navigateToHomeSection("resume")}
+            />
 
             <Section id="about" n={1} title="About me">
               <div className="grid gap-8 md:grid-cols-[1fr_auto]">
@@ -569,11 +719,11 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-               <img
-                src={`${import.meta.env.BASE_URL}images/me.jpg`}
-                alt="Mychaelynn Tran"
-                className="size-40 rounded-3xl border border-white/15 object-cover backdrop-blur-md md:size-48"
-              />
+                <img
+                  src={`${import.meta.env.BASE_URL}images/me.jpg`}
+                  alt="Mychaelynn Tran"
+                  className="size-40 rounded-3xl border border-white/15 object-cover backdrop-blur-md md:size-48"
+                />
               </div>
             </Section>
 
@@ -688,13 +838,29 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-                <a
-                  href={me.resumeUrl}
-                  download
-                  className="w-fit rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:opacity-90 md:col-span-2"
-                >
-                  Download full resume (PDF)
-                </a>
+                <div className="flex flex-wrap gap-3 md:col-span-2">
+                  <a
+                    href={me.softwareResumeUrl}
+                    download
+                    className="w-fit rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:opacity-90"
+                  >
+                    Download Software Resume
+                  </a>
+                  <a
+                    href={me.hardwareResumeUrl}
+                    download
+                    className="w-fit rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:opacity-90"
+                  >
+                    Download Hardware Resume
+                  </a>
+                  <a
+                    href={me.inbetweenResumeUrl}
+                    download
+                    className="w-fit rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:opacity-90"
+                  >
+                    Download Somewhere-in-Between Resume
+                  </a>
+                </div>
               </div>
             </Section>
           </>
