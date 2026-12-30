@@ -30,6 +30,20 @@ function useActiveSection(ids, enabled) {
   return active;
 }
 
+function renderBold(text) {
+  if (typeof text !== "string") return text;
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-bold text-slate-50">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 function getRouteFromHash() {
   const raw = window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
   if (!raw) return "/";
@@ -185,33 +199,31 @@ function ExperienceCard({ e, cardClass }) {
         }`}
       >
         {e.points.map((p, idx) => (
-          <li key={typeof p === "string" ? p : p.href || p.boldText || idx}>
-            {typeof p === "string" ? (
-              p
-            ) : (
-              <>
-                {p.prefix}
-                {p.boldText && (
-                  <strong className="font-bold text-slate-50">
-                    {p.boldText}
-                  </strong>
-                )}
-                {p.suffix}
-                {p.text}
-                {p.href && (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-1 inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950"
-                  >
-                    {p.linkLabel} ↗
-                  </a>
-                )}
-              </>
-            )}
-          </li>
-        ))}
+  <li key={typeof p === "string" ? p : p.href || p.boldText || idx}>
+    {typeof p === "string" ? (
+      renderBold(p)
+    ) : (
+      <>
+        {p.prefix}
+        {p.boldText && (
+          <strong className="font-bold text-slate-50">{p.boldText}</strong>
+        )}
+        {p.suffix}
+        {renderBold(p.text)}
+        {p.href && (
+          <a
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950"
+          >
+            {p.linkLabel} ↗
+          </a>
+        )}
+      </>
+    )}
+  </li>
+))}
       </ul>
 
       {hasScrollImage && isDrive && (
@@ -247,8 +259,7 @@ function Hero({ onOpenProjects, onScrollToResume }) {
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-blue-500/15 blur-3xl"
       />
-      <div className="relative mx-auto max-w-5xl px-5 py-20 sm:py-28">
-        <p className="mb-4 inline-block rounded-full border border-white/15 bg-[#050d24]/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
+<div className="relative mx-auto max-w-5xl px-5 pt-20 pb-8 sm:pt-24 sm:pb-10">        <p className="mb-4 inline-block rounded-full border border-white/15 bg-[#050d24]/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
           👋 {me.role}
         </p>
         <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight text-slate-50 sm:text-7xl">
@@ -321,13 +332,7 @@ function Hero({ onOpenProjects, onScrollToResume }) {
         </h1>
         <p className="mt-6 max-w-xl text-lg text-slate-200 sm:text-xl">{me.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={onOpenProjects}
-            className="cursor-pointer rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:opacity-90"
-          >
-            See my work
-          </button>
+        
           <button
             type="button"
             onClick={onScrollToResume}
@@ -702,9 +707,9 @@ export default function App() {
             <Section id="about" n={1} title="About me">
               <div className="grid gap-8 md:grid-cols-[1fr_auto]">
                 <div className="max-w-2xl space-y-4 text-lg text-slate-200">
-                  {me.about.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
+                 {me.about.map((p, idx) => (
+  <p key={idx}>{renderBold(p)}</p>
+))}
                   <div className="flex flex-wrap gap-3 pt-2">
                     {me.links.map((l) => (
                       <a

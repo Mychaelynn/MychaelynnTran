@@ -13,73 +13,75 @@ export const me = {
   hardwareResumeUrl: asset("images/MychaelynnTranHardware.pdf"),
   inbetweenResumeUrl: asset("images/MychaelynnInBetween.pdf.pdf"),
   links: [
-    { label: "Resume", href: asset("resume.pdf") },
     { label: "GitHub", href: "https://github.com/Mychaelynn" },
     { label: "LinkedIn", href: "https://linkedin.com/in/your-handle" },
     { label: "Substack", href: "https://substack.com/@mychaelynn" },
   ],
-  about: [
-    "Hi! I’m Mychaelynn, a Computer Engineering student at the University of Waterloo based in Ontario.",
-    "Outside of hardware and software projects, I love crafts, music, hands-on builds, and a good board game! Always down for cool projects, chats and new ideas!",
-    "I value culture and communication in the workplace. Having volunteered as a social ambassador in all my co-ops, I love to be a cause for positive open culture in the work-place!"
-  ],
+about: [
+  "Hi! I’m Mychaelynn, a **Computer Engineering** student at the **University of Waterloo** based in Ontario, Canada!",
+  "Having transferred  from Computer Science to Computer Engineering, I am interested in the intersection of both hardware and software! Currently I am exploring that by making my own custom PCB to integrate with an app, and learning about robotics!\n\n Outside of tech, I love crafts, music, connecting with people, and a good board game!",
+  "In the workplace, I deeply value culture and communication! Having volunteered as a **social ambassador** in all my co-ops, I love to be a cause for positive open culture in the workplace!",
+]
 };
 
 export const experience = [
-  {
-    role: "Software Developer Co-op",
-    org: "Ford Motor Company",
-    when: "Fall 2026",
-    scrollImage: asset("images/ford-truck.jpg"),
-    scrollMotion: "drive",
-    points: [
-      "Worked on in-vehicle projection software and hardware-in-the-loop testing.",
-      "Refactored services and debugged infotainment projection workflows.",
-      "Volunteered as a Social Ambassador to create community for all the co-op studnets in the Waterloo location thorugh events. Try custom Connections I made for part of our Scavenger hunt event here!"
-    ],
-  },
-  {
-    role: "Technical Systems Analyst Co-op",
-    org: "RBC · Global Directory Services",
-    when: "Winter 2026",
-    scrollImage: asset("images/RBC-Logo.png"),
-    scrollMotion: "glide",
-    points: [
-      "Automated identity and access management workflows using Python and PowerShell.",
-      "Supported directory services across a large enterprise environment.",
-    ],
-  },
-  {
-    role: "Undergraduate Research Assistant (NSERC)",
-    org: "York University · OOP Experiential Labs",
-    when: "Summer 2025",
-    scrollImage: asset("images/York.jpg"),
-    scrollMotion: "glide",
-    points: [
-      "Redesigned experiential Java and OOP lab curricula and programming assessments for 300+ students.",
-      "Applied SDLC practices and JUnit testing, and co-authored an ACM/IEEE computing education paper.",
-    ],
-  },
-  {
-    role: "Teaching Assistant · EECS 2030 (Advanced OOP)",
-    org: "York University",
-    when: "May 2025 – Dec. 2025",
-    scrollImage: asset("images/York.jpg"),
-    scrollMotion: "glide",
-    points: [
-      "Facilitated learning for 150+ students by delivering lectures, hosting office hours, and giving feedback on assessments.",
-      {
-        prefix: "Received the ",
-        boldText: "Dr. Hamzeh Roumani EECS Outstanding TA Award",
-        suffix: ".",
-      },
-      {
-        text: "Hosted a live review session walking through OOP inheritance, polymorphism, and refactoring with JUnit testing ",
-        linkLabel: "RECORDING 👈",
-        href: "https://www.youtube.com/watch?v=Tq2Uqc1Mk_8",
-      },
-    ],
-  },
+{
+  role: "Software Developer · Projection Team",
+  org: "Ford Motor Company",
+  when: "Sept. 2026 – Dec. 2026",
+  scrollImage: asset("images/ford-truck.jpg"),
+  scrollMotion: "drive",
+  points: [
+    "Refactored legacy infotainment projection services into modular **Java** and **Kotlin** components for **Apple CarPlay** (**Google Maps**, **MediaBrowser** audio, and **caller display name/initials**), engineered for **1M+ Ford vehicles**.",
+    "Wired components on a physical **hardware-in-the-loop (HIL) testbench** and debugged projection flows using ADB logcat and Radmon.",
+    {
+      text: "Served as a **Co-op Social Ambassador**, organizing onboarding mixers, engagement initiatives, and an end-of-term scavenger hunt web app for peer co-ops. ",
+      linkLabel: "PLAY FORD CONNECTIONS 🧩",
+      href: "https://connections.swellgarfo.com/game/-P6eMCFuHwrgaU5WC_jS",
+    },
+  ],
+},
+{
+  role: "Technical Systems Analyst",
+  org: "Royal Bank of Canada (RBC)",
+  when: "Jan. 2026 – Apr. 2026",
+  scrollImage: asset("images/RBC-Logo.png"),
+  scrollMotion: "glide",
+  points: [
+    "Automated manual **IAM** workflows with **Python** and **PowerShell**, cutting task completion time by **95%+**.",
+    "Synchronized and maintained identity records across **Active Directory**, **LDAP**, and **Radiant Logic FID** for **100,000+** users; accelerated legacy account deprecation by **30x** in two months.",
+    "Presented work at RBC's **Student Innovation Challenge** to senior leadership, translating technical initiatives into clear, measurable business impact and ROI.",
+    "Co-lead as an **Arts Community Lead**, organizing and leading art community events for all RBC co-ops across Canada.",
+  ],
+},
+{
+  role: "Educational Java OOP Research Assistant (NSERC-Funded)",
+  org: "York University",
+  when: "May 2025 – Aug. 2025",
+  scrollImage: asset("images/York.jpg"),
+  scrollMotion: "glide",
+  points: [
+    "Redesigned **Java OOP** labs and assessments to be more experiential, expanding concept coverage for **1,000+** students and contributing to a **7% increase in grades and 15% in engagement**.",
+    "Built labs structured around **JUnit starter tests** and authored instructional documentation for each lab to guide student learning, debugging, and incremental problem-solving.",
+    "Conducted computing-education literature reviews and presented findings to faculty to inform curriculum design criteria and an **ACM-targeted paper**.",
+  ],
+},
+{
+  role: "Teaching Assistant · EECS 2030 (Advanced OOP)",
+  org: "York University",
+  when: "May 2025 – Dec. 2025",
+  scrollImage: asset("images/York.jpg"),
+  scrollMotion: "glide",
+  points: [
+    "Facilitated learning for **150+** students by delivering lectures, hosting office hours, and giving feedback on assessments.",
+    "Received the **Dr. Hamzeh Roumani EECS Outstanding TA Award**.",
+    {
+      text: "Hosted a live review session walking through **OOP** inheritance, polymorphism, and refactoring with **JUnit** testing ",
+      linkLabel: "RECORDING 👈",
+      href: "https://www.youtube.com/watch?v=Tq2Uqc1Mk_8",
+    },
+  ],
+},
   {
     role: "Mentee",
     org: "AWS She Builds Mentorship Program",
@@ -107,14 +109,12 @@ export const projects = [
   {
     slug: "anti-theft-motion-alarm",
     title: "Portable Anti-Theft Motion Alarm",
-    slidesUrl: asset("decks/198Final.pptx"),
-    slidesLabel: "Download Full PowerPoint Here",
     shortText:
       "Pocket-sized USB-C rechargeable motion alarm built from scratch on a 2-layer KiCad PCB with ESP32-WROOM-32 and LIS3DH.",
-    tags: ["ESP32", "KiCad", "Embedded C++", "I2C", "LiPo"],
+    tags: ["ESP32", "KiCad", "Embedded C++", "I2C", "LiPo","3D Design"],
     emoji: "🚨",
-    when: "August 2026 – Present",
-    role: "Hardware & Embedded Builder (First Custom PCB)",
+    when: "In Progress",
+    role: "Hardware & Embedded Builder (First Custom PCB!)",
     status: "In Progress · PCB2.1",
     github: "https://github.com/Mychaelynn/SecurityProject",
     substackUrl: "https://mychaelynn.substack.com/p/security-project-week-1",
@@ -133,11 +133,19 @@ export const projects = [
         src: asset("images/projects/PCBSecurity/3DViewPCB.png"),
         caption: "3D view of the custom 2-layer KiCad PCB.",
       },
+            {
+        src: asset("images/projects/PCBSecurity/3DSide.1.png"),
+        caption: "3D Model Prototype Concept1 3/4 View",
+      },
+            {
+        src: asset("images/projects/PCBSecurity/3DTop.1.png"),
+        caption: "3D Model Prototype Concept1 Top View",
+      },
     ],
     overview:
-      "A pocket-sized portable, rechargeable anti-theft motion alarm built from schematic capture to a custom 2-layer KiCad PCB and 3D-printed enclosure. Designed to sit on a laptop or bag when stepping away briefly—like grabbing water or using the restroom—and trigger a loud acoustic alert and notify your phone of unauthorized movement.",
+      "A pocket-sized portable, rechargeable anti-theft motion alarm built from schematic capture to a custom 2-layer KiCad PCB and 3D-printed enclosure. Designed to sit on a laptop or bag when stepping away briefly: like grabbing water or using the restroom, and trigger a loud acoustic alert, blink red, notify your phone of unauthorized movement.",
     problem:
-      "As a solo studier, I'm always paranoid about leaving my laptop or bag unattended just to use the bathroom or grab water, and I don't want to pack up all my stuff and lose my spot. Currently I solve this by FaceTiming my sister to watch my stuff and tell her to yell and scream and take a screenshot of their face if someone takes it.\n" +
+      "As a solo studier, I'm always paranoid about leaving my laptop or bag unattended just to use the bathroom or grab water, and I don't want to pack up all my stuff and lose my spot. Currently I solve this by FaceTiming my sister to watch my stuff and tell her to yell and scream and take a screenshot of their face if someone takes it!\n\n" +
       "I found most off-the-shelf options are retail tags, luggage straps, or Japan's ~$100 TRENE alarm, and none really solve the everyday student setup.\n" +
       "The goal was an affordable, USB-C rechargeable motion alarm that students can put on their laptop or bag and step away for a few minutes without worrying about theft.",
     architecture: [
@@ -259,7 +267,7 @@ export const projects = [
     title: "OOP Educational Labs + Lab Tests (EECS 2030) - NSERC Funded Research",
     shortText:
       "Three-part Java OOP curriculum showcase: Elaria Lab 3/4 (no public code), Practice Test 3 + solution (with GitHub), and computing education literature reviews.",
-    tags: ["OOP", "Java", "JUnit", "LaTeX", "CS Education", "Game Design"],
+    tags: ["OOP", "Java", "JUnit", "LaTeX", "CS Education", "Game Design", "Literature Review"],
     emoji: "🗝️",
     when: "June 2025",
     role: "Java OOP Lab Author & Researcher",
@@ -469,7 +477,7 @@ export const projects = [
     title: "FPGA Home Energy Monitor",
     shortText:
       "Verilog digital HVAC and home energy monitoring controller on an Altera MAX10 LogicalStep FPGA with an on-chip tester.",
-    tags: ["Verilog", "FPGA (Altera MAX10)", "Quartus Prime", "Digital Logic"],
+    tags: ["Verilog", "FPGA (Altera MAX10)", "Quartus Prime", "Digital Logic", "Waveform Analysis"],
     emoji: "🌡️",
     when: "Summer 2026",
     role: "Digital Systems Designer",
@@ -789,6 +797,9 @@ export const resume = {
     "PCB Design",
     "Funny!",
     "Communication",
+    "Problem-Solving",
+    "Collaborative",
+    "Adaptability"
   ],
 };
 
