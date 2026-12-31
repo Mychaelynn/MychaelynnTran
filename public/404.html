@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // Turn /MychaelynnTran/%23/projects/slug into /MychaelynnTran/#/projects/slug
+      var decoded = decodeURIComponent(window.location.pathname);
+      var idx = decoded.indexOf("#/");
+      if (idx !== -1) {
+        var base = decoded.slice(0, idx);
+        var route = decoded.slice(idx); // starts with "#/"
+        window.location.replace(base + route + window.location.search);
+      } else {
+        window.location.replace("/MychaelynnTran/");
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

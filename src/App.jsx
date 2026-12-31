@@ -45,9 +45,22 @@ function renderBold(text) {
 }
 
 function getRouteFromHash() {
-  const raw = window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
-  if (!raw) return "/";
-  return raw.startsWith("/") ? raw : `/${raw}`;
+  // Normal hash route: https://mychaelynn.github.io/MychaelynnTran/#/projects/...
+  const rawHash = window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
+  if (rawHash) return rawHash.startsWith("/") ? rawHash : `/${rawHash}`;
+
+  // Fallback for URL-encoded %23 in PDF links:
+  // https://mychaelynn.github.io/MychaelynnTran/%23/projects/...
+  const decodedPath = decodeURIComponent(window.location.pathname);
+  const hashIdx = decodedPath.indexOf("#/");
+  if (hashIdx !== -1) {
+    const recovered = decodedPath.slice(hashIdx + 1).replace(/\/+$/, "");
+    // Clean up the browser address bar to use the real hash route
+    window.history.replaceState(null, "", `${import.meta.env.BASE_URL}#${recovered}`);
+    return recovered;
+  }
+
+  return "/";
 }
 
 function useElementScrollProgress(ref, enabled = true) {
