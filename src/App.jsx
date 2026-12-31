@@ -3,7 +3,7 @@ import Space3DBackground from "./components/Space3DBackground";
 import Navbar from "./components/Navbar";
 import ProjectsHub from "./components/ProjectsHub";
 import ProjectDetail from "./components/ProjectDetail";
-import HobbiesBoard from "./components/HobbiesBoard";
+import HobbiesBoard, { SpinningSpotifyCD } from "./components/HobbiesBoard";
 import {
   me,
   experience,
@@ -212,31 +212,31 @@ function ExperienceCard({ e, cardClass }) {
         }`}
       >
         {e.points.map((p, idx) => (
-  <li key={typeof p === "string" ? p : p.href || p.boldText || idx}>
-    {typeof p === "string" ? (
-      renderBold(p)
-    ) : (
-      <>
-        {p.prefix}
-        {p.boldText && (
-          <strong className="font-bold text-slate-50">{p.boldText}</strong>
-        )}
-        {p.suffix}
-        {renderBold(p.text)}
-        {p.href && (
-          <a
-            href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950"
-          >
-            {p.linkLabel} ↗
-          </a>
-        )}
-      </>
-    )}
-  </li>
-))}
+          <li key={typeof p === "string" ? p : p.href || p.boldText || idx}>
+            {typeof p === "string" ? (
+              renderBold(p)
+            ) : (
+              <>
+                {p.prefix}
+                {p.boldText && (
+                  <strong className="font-bold text-slate-50">{p.boldText}</strong>
+                )}
+                {p.suffix}
+                {renderBold(p.text)}
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-1 inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950"
+                  >
+                    {p.linkLabel} ↗
+                  </a>
+                )}
+              </>
+            )}
+          </li>
+        ))}
       </ul>
 
       {hasScrollImage && isDrive && (
@@ -272,7 +272,8 @@ function Hero({ onOpenProjects, onScrollToResume }) {
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-blue-500/15 blur-3xl"
       />
-<div className="relative mx-auto max-w-5xl px-5 pt-20 pb-8 sm:pt-24 sm:pb-10">        <p className="mb-4 inline-block rounded-full border border-white/15 bg-[#050d24]/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
+      <div className="relative mx-auto max-w-5xl px-5 pt-20 pb-8 sm:pt-24 sm:pb-10">
+        <p className="mb-4 inline-block rounded-full border border-white/15 bg-[#050d24]/75 px-3.5 py-1 text-sm font-semibold text-slate-200 backdrop-blur-sm">
           👋 {me.role}
         </p>
         <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight text-slate-50 sm:text-7xl">
@@ -345,7 +346,6 @@ function Hero({ onOpenProjects, onScrollToResume }) {
         </h1>
         <p className="mt-6 max-w-xl text-lg text-slate-200 sm:text-xl">{me.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-        
           <button
             type="button"
             onClick={onScrollToResume}
@@ -365,8 +365,13 @@ function Hero({ onOpenProjects, onScrollToResume }) {
   );
 }
 
-function HobbiesCarousel({ items, onSelectHobby }) {
-  const count = items.length;
+function HobbiesCarousel({ items, onSelectHobby, onOpenBoard }) {
+  const carouselItems = [
+    ...items.map((h) => ({ type: "hobby", hobby: h })),
+    { type: "spotify", slug: "spotify-cd" },
+  ];
+
+  const count = carouselItems.length;
   const angleStep = 360 / count;
   const radius = Math.round(310 / Math.tan(Math.PI / count));
 
@@ -472,7 +477,11 @@ function HobbiesCarousel({ items, onSelectHobby }) {
         now - lastTouchTapRef.current.time < 420
       ) {
         lastTouchTapRef.current = { slug: null, time: 0 };
-        onSelectHobby?.(downSlug);
+        if (downSlug === "spotify-cd") {
+          onOpenBoard?.();
+        } else {
+          onSelectHobby?.(downSlug);
+        }
       } else {
         lastTouchTapRef.current = { slug: downSlug, time: now };
       }
@@ -503,42 +512,64 @@ function HobbiesCarousel({ items, onSelectHobby }) {
           className="carousel-ring"
           style={{ transform: `rotateY(${angle}deg)` }}
         >
-          {items.map((h, idx) => (
-            <div
-              key={h.slug || h.title}
-              data-hobby-slug={h.slug}
-              role="button"
-              tabIndex={0}
-              onDoubleClick={(e) => {
-                e.stopPropagation();
-                if (h.slug) onSelectHobby?.(h.slug);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  if (h.slug) onSelectHobby?.(h.slug);
-                }
-              }}
-              className="carousel-panel cursor-pointer"
-              style={{
-                transform: `rotateY(${idx * angleStep}deg) translateZ(${radius}px)`,
-              }}
-            >
-              {h.image ? (
-                <img src={h.image} alt={h.title} draggable={false} />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-slate-900 text-5xl">
-                  {h.emoji}
-                </div>
-              )}
-              <div className="carousel-caption pointer-events-none">
-                <div className="carousel-caption-title">
-                  {h.emoji} {h.title}
-                </div>
-                <div className="carousel-caption-sub">{h.shortText ?? h.text}</div>
+          {carouselItems.map((item, idx) => {
+            const isSpotify = item.type === "spotify";
+            const slug = isSpotify ? item.slug : item.hobby.slug;
+
+            return (
+              <div
+                key={slug || item.hobby?.title}
+                data-hobby-slug={slug}
+                role="button"
+                tabIndex={0}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  if (isSpotify) {
+                    onOpenBoard?.();
+                  } else if (slug) {
+                    onSelectHobby?.(slug);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    if (isSpotify) {
+                      onOpenBoard?.();
+                    } else if (slug) {
+                      onSelectHobby?.(slug);
+                    }
+                  }
+                }}
+                className="carousel-panel cursor-pointer"
+                style={{
+                  transform: `rotateY(${idx * angleStep}deg) translateZ(${radius}px)`,
+
+                }}
+              >
+                {isSpotify ? (
+                  <SpinningSpotifyCD variant="carousel-tile" />
+                ) : (
+                  <>
+                    {item.hobby.image ? (
+                      <img src={item.hobby.image} alt={item.hobby.title} draggable={false} />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-slate-900 text-5xl">
+                        {item.hobby.emoji}
+                      </div>
+                    )}
+                    <div className="carousel-caption pointer-events-none">
+                      <div className="carousel-caption-title">
+                        {item.hobby.emoji} {item.hobby.title}
+                      </div>
+                      <div className="carousel-caption-sub">
+                        {item.hobby.shortText ?? item.hobby.text}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -720,9 +751,9 @@ export default function App() {
             <Section id="about" n={1} title="About me">
               <div className="grid gap-8 md:grid-cols-[1fr_auto]">
                 <div className="max-w-2xl space-y-4 text-lg text-slate-200">
-                 {me.about.map((p, idx) => (
-  <p key={idx}>{renderBold(p)}</p>
-))}
+                  {me.about.map((p, idx) => (
+                    <p key={idx}>{renderBold(p)}</p>
+                  ))}
                   <div className="flex flex-wrap gap-3 pt-2">
                     {me.links.map((l) => (
                       <a
@@ -813,6 +844,7 @@ export default function App() {
               <HobbiesCarousel
                 items={hobbies}
                 onSelectHobby={(slug) => navigateToRoute(`/hobbies/${slug}`)}
+                onOpenBoard={() => navigateToRoute("/hobbies")}
               />
 
               <div className="mt-8 flex justify-center">
